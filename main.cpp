@@ -54,6 +54,19 @@ void sum_odds() {
     (void)acc;
 }
 
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
+void integer_power() {
+    int base = 2, exp = 8;
+    int power = 1;
+    for (int i = 0; i < exp; ++i) power *= base;
+    (void)power;
+}
+
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -67,10 +80,13 @@ int main() {
     digit_product();
     vector_reverse();
     sum_odds();
+    shift_right();
+    integer_power();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
     return sable_meadow();
 }
