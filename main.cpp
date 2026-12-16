@@ -36,6 +36,24 @@ void digit_product() {
     (void)product;
 }
 
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
+void sum_odds() {
+    int acc = 0;
+    for (int i = 1; i <= 10; ++i) {
+        if (i % 2 != 0) acc += i;
+    }
+    (void)acc;
+}
+
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -47,9 +65,12 @@ int main() {
     char_frequency();
     center_digit();
     digit_product();
+    vector_reverse();
+    sum_odds();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
 }
