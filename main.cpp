@@ -1,12 +1,6 @@
 #include <string>
 #include <vector>
 
-void square_value() {
-    int x = 12;
-    int square = x * x;
-    (void)square;
-}
-
 void char_frequency() {
     std::string text = "banana";
     int count = 0;
@@ -34,16 +28,6 @@ void digit_product() {
         n /= 10;
     }
     (void)product;
-}
-
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
 }
 
 void sum_odds() {
@@ -74,11 +58,9 @@ extern "C" void lucid_spruce();
 extern "C" void sable_marble();
 
 int main() {
-    square_value();
     char_frequency();
     center_digit();
     digit_product();
-    vector_reverse();
     sum_odds();
     shift_right();
     integer_power();
@@ -86,6 +68,7 @@ int main() {
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
     return sable_meadow();
     return sable_meadow();
