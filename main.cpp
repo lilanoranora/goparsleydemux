@@ -57,16 +57,6 @@ void square_value() {
     (void)square;
 }
 
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
 void sum_pair() {
     int left = 3;
     int right = 9;
@@ -89,13 +79,6 @@ void is_prime() {
         if (n % d == 0) { prime = false; break; }
     }
     (void)prime;
-}
-
-void integer_sqrt() {
-    int n = 50;
-    int root = 0;
-    while ((root + 1) * (root + 1) <= n) root += 1;
-    (void)root;
 }
 
 void digit_sum() {
@@ -129,17 +112,16 @@ int main() {
     shift_right();
     integer_power();
     square_value();
-    vector_reverse();
     sum_pair();
     pick_max();
     is_prime();
-    integer_sqrt();
     digit_sum();
     average_values();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
     return sable_meadow();
     return sable_meadow();
