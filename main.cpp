@@ -68,6 +68,40 @@ void is_prime() {
     (void)prime;
 }
 
+void equal_subset_partition_possible() {
+    int nums[6] = {3, 1, 5, 9, 12, 4};
+    int total = 0;
+    for (int x : nums) total += x;
+    bool possible = (total % 2 == 0);
+    if (possible) {
+        int half = total / 2;
+        std::vector<char> reachable(static_cast<std::size_t>(half + 1), 0);
+        reachable[0] = 1;
+        for (int x : nums)
+            for (int s = half; s >= x; --s)
+                if (reachable[static_cast<std::size_t>(s - x)]) reachable[static_cast<std::size_t>(s)] = 1;
+        possible = reachable[static_cast<std::size_t>(half)] != 0;
+    }
+    (void)possible;
+}
+
+void count_two_sum_pairs() {
+    std::vector<int> nums = {1, 5, 7, -1, 5, 3, 9, 2, 8};
+    int target = 10;
+    int pairs = 0;
+    long pair_products = 0;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            if (nums[i] + nums[j] == target) {
+                ++pairs;
+                pair_products += static_cast<long>(nums[i]) * nums[j];
+            }
+        }
+    }
+    (void)pairs;
+    (void)pair_products;
+}
+
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -83,10 +117,13 @@ int main() {
     integer_power();
     pick_max();
     is_prime();
+    equal_subset_partition_possible();
+    count_two_sum_pairs();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
     return sable_meadow();
     return sable_meadow();
