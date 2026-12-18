@@ -51,19 +51,6 @@ void integer_power() {
     (void)power;
 }
 
-void square_value() {
-    int x = 12;
-    int square = x * x;
-    (void)square;
-}
-
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
-}
-
 void pick_max() {
     int a = 17, b = 42, c = 8;
     int m = a;
@@ -94,14 +81,13 @@ int main() {
     sum_odds();
     shift_right();
     integer_power();
-    square_value();
-    sum_pair();
     pick_max();
     is_prime();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
     return sable_meadow();
     return sable_meadow();
