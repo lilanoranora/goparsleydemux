@@ -81,23 +81,6 @@ void is_prime() {
     (void)prime;
 }
 
-void digit_sum() {
-    int n = 9081;
-    int total = 0;
-    while (n > 0) {
-        total += n % 10;
-        n /= 10;
-    }
-    (void)total;
-}
-
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -115,12 +98,11 @@ int main() {
     sum_pair();
     pick_max();
     is_prime();
-    digit_sum();
-    average_values();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
+    return sable_meadow();
     return sable_meadow();
     return sable_meadow();
     return sable_meadow();
