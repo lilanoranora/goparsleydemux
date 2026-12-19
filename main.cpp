@@ -167,6 +167,42 @@ void decode_vlq_sequence() {
     (void)result;
 }
 
+void sort_vertices_kahn_order() {
+    const int n = 6;
+    std::vector<std::vector<int>> adj(n);
+    adj[5] = {0, 2}; adj[4] = {0, 1}; adj[2] = {3}; adj[3] = {1};
+    std::vector<int> indegree(n, 0);
+    for (int u = 0; u < n; ++u) for (int v : adj[u]) indegree[v]++;
+    std::vector<int> ready;
+    for (int v = 0; v < n; ++v) if (indegree[v] == 0) ready.push_back(v);
+    std::vector<int> order;
+    for (std::size_t head = 0; head < ready.size(); ++head) {
+        int u = ready[head];
+        order.push_back(u);
+        for (int v : adj[u]) if (--indegree[v] == 0) ready.push_back(v);
+    }
+    int result = static_cast<int>(order.size()) == n ? 0 : -1;
+    for (int v : order) result = result * 10 + v;
+    (void)result;
+}
+
+void count_rook_attacked_squares() {
+    std::vector<std::string> board = {"........", "...#....", "........", ".R....#.", "........", "....#...", "........", "........"};
+    int rr = 3, rc = 1;
+    int attacked = 0;
+    const int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};
+    for (int k = 0; k < 4; ++k) {
+        int r = rr + dr[k], c = rc + dc[k];
+        while (r >= 0 && c >= 0 && r < 8 && c < 8 && board[r][c] != '#') {
+            attacked++;
+            r += dr[k];
+            c += dc[k];
+        }
+    }
+    int result = attacked;
+    (void)result;
+}
+
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -188,6 +224,8 @@ int main() {
     measure_hamming_distance();
     upper_bound_count_leq();
     decode_vlq_sequence();
+    sort_vertices_kahn_order();
+    count_rook_attacked_squares();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
