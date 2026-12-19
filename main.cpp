@@ -102,6 +102,37 @@ void count_two_sum_pairs() {
     (void)pair_products;
 }
 
+void simulate_circuit_breaker() {
+    std::string outcomes = "SSFFFSFFFFSSFSFFF";
+    int state = 0;
+    int failures = 0;
+    int rejected = 0;
+    int cooldown = 0;
+    for (char o : outcomes) {
+        if (state == 2) {
+            if (--cooldown > 0) { rejected++; continue; }
+            state = 1;
+        }
+        if (o == 'S') { failures = 0; state = 0; }
+        else if (++failures >= 3 || state == 1) { state = 2; cooldown = 3; failures = 0; }
+    }
+    int result = rejected * 10 + state;
+    (void)result;
+}
+
+void measure_hamming_distance() {
+    unsigned int left = 0xF0F0AAAAu;
+    unsigned int right = 0x0FF05555u;
+    unsigned int diff = left ^ right;
+    int distance = 0;
+    while (diff != 0u) {
+        diff &= diff - 1u;
+        ++distance;
+    }
+    int result = distance;
+    (void)result;
+}
+
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -119,20 +150,11 @@ int main() {
     is_prime();
     equal_subset_partition_possible();
     count_two_sum_pairs();
+    simulate_circuit_breaker();
+    measure_hamming_distance();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
     sable_marble();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
-    return sable_meadow();
     return sable_meadow();
 }
