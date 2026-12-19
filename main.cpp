@@ -133,6 +133,40 @@ void measure_hamming_distance() {
     (void)result;
 }
 
+void upper_bound_count_leq() {
+    int data[11] = {4, 4, 6, 8, 8, 8, 10, 13, 13, 15, 20};
+    int limits[3] = {8, 3, 20};
+    int counts[3] = {0, 0, 0};
+    for (int t = 0; t < 3; ++t) {
+        int lo = 0, hi = 11;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (data[mid] <= limits[t]) lo = mid + 1;
+            else hi = mid;
+        }
+        counts[t] = lo;
+    }
+    int combined = counts[0] * 100 + counts[1] * 10 + counts[2];
+    (void)combined;
+}
+
+void decode_vlq_sequence() {
+    std::vector<unsigned int> stream = {0x00u, 0x7Fu, 0x81u, 0x00u, 0xBFu, 0xFFu, 0x7Fu};
+    std::vector<unsigned int> values;
+    unsigned int current = 0u;
+    for (unsigned int byte : stream) {
+        current = (current << 7) | (byte & 0x7Fu);
+        if ((byte & 0x80u) == 0u) {
+            values.push_back(current);
+            current = 0u;
+        }
+    }
+    unsigned int total = 0u;
+    for (unsigned int v : values) total += v;
+    unsigned int result = total + static_cast<unsigned int>(values.size());
+    (void)result;
+}
+
 extern "C" int sable_meadow();
 extern "C" void cedar_spruce();
 extern "C" void gentle_canyon();
@@ -152,6 +186,8 @@ int main() {
     count_two_sum_pairs();
     simulate_circuit_breaker();
     measure_hamming_distance();
+    upper_bound_count_leq();
+    decode_vlq_sequence();
     cedar_spruce();
     gentle_canyon();
     lucid_spruce();
